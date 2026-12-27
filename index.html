@@ -44,7 +44,8 @@ body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:c
       <div class="mc-desc" id="mc-desc"></div>
       <div class="mc-addr" id="mc-addr" title="Click to copy"></div>
       <div class="mc-acts">
-        <a class="mc-bbtn" id="mc-join" href="#">Join Fidelity SMP</a>
+        <a class="mc-bbtn" id="mc-join" href="#">Join now</a>
+        <a class="mc-bbtn" id="mc-xbox" href="https://www.xbox.com/en-US/play/user/FidelitySMP" target="_blank" rel="noopener">Add us on Xbox</a>
         <div class="mc-shr" id="mc-share" title="Share">
           <svg viewBox="0 0 24 24">
             <circle cx="18" cy="5" r="3"/>
@@ -57,7 +58,7 @@ body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:c
       </div>
     </div>
   </div>
-  <div class="mc-note">Simply tap "Join Fidelity SMP" on your device. Requires Minecraft Bedrock Edition v26.10+. Have fun, fidelity peeps!</div>
+  <div class="mc-note">Phone or PC: tap "Join now". Console: add FidelitySMP on Xbox, then open Play → Friends. Requires Minecraft Bedrock Edition v26.71+. Have fun, fidelity peeps!</div>
 </div>
 
 <script>
@@ -65,22 +66,18 @@ const SN = 'Fidelity SMP';
 const SU = 'fidelity.minecraft.casa';
 const SP = '25711';
 const SD = 'A 30-Years Project \u003c3';
-
-// FIX: correct URI scheme is minecraft:// (with double slash), not minecraft:
-// Also removed brackets from name — encoded chars broke older clients (fixed in 26.10)
-const URI = `minecraft://?addExternalServer=${encodeURIComponent(SN)}|${SU}:${SP}`;
+const GT = 'FidelitySMP'; // Xbox account running MCXboxBroadcast
 
 document.title = SN;
 document.getElementById('mc-name').textContent = SN;
 document.getElementById('mc-desc').textContent = SD;
 
-// FIX: set href AND intercept click to use window.open
-// window.location.href auto-redirect was silently blocked by browsers (no user gesture)
-const joinBtn = document.getElementById('mc-join');
-joinBtn.href = URI;
-joinBtn.addEventListener('click', function(e) {
-  e.preventDefault();
-  window.location.href = URI;
+// Joins the server directly (phone / PC)
+document.getElementById('mc-join').href = `minecraft://connect/?serverUrl=${SU}&serverPort=${SP}`;
+
+// Copies the gamertag while the Xbox page opens, so it can be pasted into search
+document.getElementById('mc-xbox').addEventListener('click', () => {
+  navigator.clipboard?.writeText(GT).catch(() => {});
 });
 
 const addrEl = document.getElementById('mc-addr');
