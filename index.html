@@ -23,9 +23,6 @@ body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:c
 .mc-hinfo{flex:1;min-width:0}
 .mc-name{font-size:1.1em;font-weight:700;color:#fff;margin:0 0 4px}
 .mc-desc{font-size:.85em;color:rgba(255,255,255,.5);margin:0 0 10px;line-height:1.45}
-.mc-addr{font-size:.92em;color:rgba(255,255,255,.6);font-family:monospace;background:rgba(255,255,255,.05);display:block;padding:8px 12px;border-radius:9px;margin-bottom:14px;cursor:pointer;transition:background .15s;user-select:none;border:1px solid rgba(255,255,255,.08)}
-.mc-addr:hover{background:rgba(255,255,255,.1)}
-.mc-addr.cp{color:#7ee87a;border-color:rgba(98,210,88,.3)}
 .mc-acts{display:flex;gap:6px;flex-wrap:wrap}
 .mc-bbtn{display:inline-flex;align-items:center;gap:6px;padding:9px 15px;border-radius:12px;font-size:.85em;font-weight:600;text-decoration:none;cursor:pointer;border:1px solid rgba(98,210,88,.3);background:rgba(98,210,88,.08);color:#7ee87a;transition:background .18s,transform .15s;flex:1;justify-content:center}
 .mc-bbtn:hover{background:rgba(98,210,88,.16);transform:translateY(-1px)}
@@ -42,10 +39,8 @@ body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:c
     <div class="mc-hinfo">
       <div class="mc-name" id="mc-name"></div>
       <div class="mc-desc" id="mc-desc"></div>
-      <div class="mc-addr" id="mc-addr" title="Click to copy"></div>
       <div class="mc-acts">
-        <a class="mc-bbtn" id="mc-join" href="#">Join now</a>
-        <a class="mc-bbtn" id="mc-xbox" href="https://www.xbox.com/en-US/play/user/FidelitySMP" target="_blank" rel="noopener">Add us on Xbox</a>
+        <a class="mc-bbtn" id="mc-xbox" href="minecraft://openServersTab">Copy name and open Minecraft</a>
         <div class="mc-shr" id="mc-share" title="Share">
           <svg viewBox="0 0 24 24">
             <circle cx="18" cy="5" r="3"/>
@@ -58,39 +53,21 @@ body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:c
       </div>
     </div>
   </div>
-  <div class="mc-note">Phone or PC: tap "Join now". Console: add FidelitySMP on Xbox, then open Play → Friends. Requires Minecraft Bedrock Edition v26.71+. Have fun, fidelity peeps!</div>
+  <div class="mc-note">Tap the button, choose Add Friend in Minecraft, paste FidelitySMP, then join from the Friends tab. On console, just type the name in. Requires Minecraft Bedrock Edition v26.71+. Have fun, peeps!</div>
 </div>
 
 <script>
 const SN = 'Fidelity SMP';
-const SU = 'fidelity.minecraft.casa';
-const SP = '25711';
-const SD = 'A 30-Years Project \u003c3';
+const SD = 'A long-term mcbe modded server. Since October 17, 2026';
 const GT = 'FidelitySMP'; // Xbox account running MCXboxBroadcast
 
 document.title = SN;
 document.getElementById('mc-name').textContent = SN;
 document.getElementById('mc-desc').textContent = SD;
 
-// Joins the server directly (phone / PC)
-document.getElementById('mc-join').href = `minecraft://connect/?serverUrl=${SU}&serverPort=${SP}`;
-
-// Copies the gamertag while the Xbox page opens, so it can be pasted into search
+// Copies the gamertag, then the link opens Minecraft on the Play screen
 document.getElementById('mc-xbox').addEventListener('click', () => {
   navigator.clipboard?.writeText(GT).catch(() => {});
-});
-
-const addrEl = document.getElementById('mc-addr');
-addrEl.textContent = `${SU}:${SP}`;
-addrEl.addEventListener('click', () => {
-  navigator.clipboard.writeText(`${SU}:${SP}`).then(() => {
-    addrEl.classList.add('cp');
-    addrEl.textContent = 'Copied!';
-    setTimeout(() => {
-      addrEl.classList.remove('cp');
-      addrEl.textContent = `${SU}:${SP}`;
-    }, 1500);
-  });
 });
 
 document.getElementById('mc-share').addEventListener('click', () => {
